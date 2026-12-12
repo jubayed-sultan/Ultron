@@ -1,0 +1,17 @@
+services:
+  - type: web
+    name: project-ultron-preview
+    runtime: node
+    plan: free
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_VERSION
+        value: 20
+      - key: HOST
+        value: 0.0.0.0
+      - key: ALLOW_REMOTE_BIND
+        value: "true"
+      - key: ULTRON_ADMIN_TOKEN
+        generateValue: true

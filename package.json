@@ -1,0 +1,56 @@
+{
+  "name": "project-ultron",
+  "version": "1.3.0",
+  "private": true,
+  "description": "Technical command-deck AI dashboard with API Base URL/API Key settings, browser voice controls, Windows desktop and Android builds",
+  "type": "module",
+  "main": "electron/main.cjs",
+  "scripts": {
+    "start": "node server.js",
+    "agent": "node agent/device-agent.js",
+    "desktop": "electron .",
+    "dist:win": "electron-builder --win nsis portable",
+    "android:prepare": "cap add android && cap sync android",
+    "android:sync": "cap sync android"
+  },
+  "dependencies": {
+    "dotenv": "^16.4.7",
+    "express": "^4.21.2"
+  },
+  "devDependencies": {
+    "@capacitor/android": "^7.4.3",
+    "@capacitor/cli": "^7.4.3",
+    "@capacitor/core": "^7.4.3",
+    "electron": "^36.3.2",
+    "electron-builder": "^26.0.12"
+  },
+  "build": {
+    "appId": "com.projectultron.commandcenter",
+    "productName": "PROJECT ULTRON",
+    "directories": {
+      "output": "release"
+    },
+    "files": [
+      "electron/**/*",
+      "public/**/*",
+      "server.js",
+      "agent/**/*",
+      "package.json",
+      "node_modules/**/*",
+      ".env.example"
+    ],
+    "asar": true,
+    "win": {
+      "target": [
+        "nsis",
+        "portable"
+      ],
+      "artifactName": "PROJECT-ULTRON-${version}-${arch}.${ext}"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true
+    }
+  }
+}
